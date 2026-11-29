@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ekobgrm7b3fd"]
+
+[ext_resource type="Script" uid="uid://b1dxwit2emq1x" path="res://scripts/ball_controller.gd" id="1_controller"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bounce"]
+friction = 0.22
+bounce = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1hr4x"]
+albedo_color = Color(0.47267765, 0.54183143, 0.9254598, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ball"]
+radius = 0.28
+height = 0.56
+radial_segments = 8
+rings = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ball"]
+radius = 0.28
+
+[node name="Ball" type="RigidBody3D" unique_id=314947495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58423173, 0)
+physics_material_override = SubResource("PhysicsMaterial_bounce")
+continuous_cd = true
+linear_damp = 0.05
+angular_damp = 0.15
+script = ExtResource("1_controller")
+spawn_position = Vector3(1, 0, -1)
+
+[node name="BallMesh" type="MeshInstance3D" parent="." unique_id=1756307590]
+material_override = SubResource("StandardMaterial3D_1hr4x")
+mesh = SubResource("SphereMesh_ball")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1642059841]
+shape = SubResource("SphereShape3D_ball")

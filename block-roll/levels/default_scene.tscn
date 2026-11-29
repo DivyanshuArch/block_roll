@@ -1,0 +1,126 @@
+[gd_scene format=4 uid="uid://cboooep2fr58a"]
+
+[ext_resource type="PackedScene" uid="uid://cm0jeq2y5uhh2" path="res://prefab/env.tscn" id="1_env"]
+[ext_resource type="PackedScene" uid="uid://bfp2gvj3jjucd" path="res://prefab/water_plane.tscn" id="2_water"]
+[ext_resource type="Script" uid="uid://bf6mau3d4mryr" path="res://scripts/diorama_camera.gd" id="3_camera"]
+[ext_resource type="Script" uid="uid://dske362e3lvr3" path="res://scripts/grid_builder.gd" id="4_builder"]
+[ext_resource type="Script" uid="uid://wtru37pnp7f4" path="res://scripts/ball_spawner.gd" id="5_spawner"]
+[ext_resource type="Script" uid="uid://cbjj0cdohc1jq" path="res://scripts/level_goal.gd" id="6_goal"]
+[ext_resource type="Script" uid="uid://c7dleimmhkg3k" path="res://scripts/hud.gd" id="7_hud"]
+[ext_resource type="Script" uid="uid://dcdw4hky5vxl7" path="res://scripts/island_manager.gd" id="8_island"]
+[ext_resource type="Script" uid="uid://by6tcd057rh50" path="res://scripts/editor_level_builder.gd" id="9_editor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yfvot"]
+resource_name = "Mat_Cliff_Light"
+cull_mode = 2
+albedo_color = Color(0.8666667, 0.83137256, 0.6196078, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iao0a"]
+resource_name = "Mat_Grass_Bright"
+cull_mode = 2
+albedo_color = Color(0.654902, 0.80784315, 0.23137257, 1)
+roughness = 0.85
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_54g2o"]
+_surfaces = [{
+"aabb": AABB(-0.5, 0, -0.5, 1, 0.78, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "Mat_Cliff_Light",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(-0.5, 0.78, -0.5, 1, 0.22000003, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
+"name": "Mat_Grass_Bright",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_50et8"]
+resource_name = "demo_Terrain_Grass_Block_Mesh"
+_surfaces = [{
+"aabb": AABB(-0.5, 0, -0.5, 1, 0.78, 1),
+"format": 34896613383,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_yfvot"),
+"name": "Mat_Cliff_Light",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP///78AAP//AAD/vwAA//////+/AAAAAAAA/78AAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAP//////////////////AAD/////AAD///////8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/////AAD///////8AAAAA//8AAAAA//////////8AAP//AAD///////8AAP//AAD//////////////3////9/////f////3////8//7//P/+//z//v/8//7//v/9//7//f/+//3//v/9//3//f/9//3//f/9//3//f/9//z//f/8//3//P/9//z//f/+//3//v/9//7//f/+/")
+}, {
+"aabb": AABB(-0.5, 0.78, -0.5, 1, 0.22000003, 1),
+"format": 34896613383,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_iao0a"),
+"name": "Mat_Grass_Bright",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP///78AAP//AAD/vwAA//////+/AAAAAAAA/78AAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAP//////////////////AAD/////AAD///////8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/////AAD///////8AAAAA//8AAAAA//////////8AAP//AAD///////8AAP//AAD//////////////3////9/////f////3////8//7//P/+//z//v/8//7//v/9//7//f/+//3//v/9//3//f/9//3//f/9//3//f/9//z//f/8//3//P/9//z//f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_54g2o")
+
+[node name="DefaultLevel" type="Node3D" unique_id=253301053]
+
+[node name="env" parent="." unique_id=632970041 instance=ExtResource("1_env")]
+
+[node name="water" parent="." unique_id=1611524599 instance=ExtResource("2_water")]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1202463753]
+script = ExtResource("3_camera")
+default_target = Vector3(1, 1.5, 1)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1440100642]
+current = true
+fov = 35.0
+
+[node name="GridBuilder" type="Node3D" parent="." unique_id=492704707 node_paths=PackedStringArray("camera")]
+script = ExtResource("4_builder")
+camera = NodePath("../CameraPivot/Camera3D")
+selected_type = 17
+
+[node name="BallSpawner" type="Node3D" parent="." unique_id=1276456216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.852036, 0)
+script = ExtResource("5_spawner")
+spawn_offset = Vector3(1, 4, -1)
+initial_push = Vector3(0, 0, 1.2)
+
+[node name="LevelGoal" type="Area3D" parent="." unique_id=747263831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+script = ExtResource("6_goal")
+
+[node name="LevelBlocks" type="Node3D" parent="." unique_id=837972063 node_paths=PackedStringArray("grid_builder")]
+script = ExtResource("8_island")
+grid_builder = NodePath("../GridBuilder")
+
+[node name="EditorLevelBuilder" type="Node3D" parent="LevelBlocks" unique_id=1387229946]
+script = ExtResource("9_editor")
+
+[node name="Start_Platform" type="MeshInstance3D" parent="LevelBlocks" unique_id=573081944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, -1)
+mesh = SubResource("ArrayMesh_50et8")
+
+[node name="Goal_Platform" type="MeshInstance3D" parent="LevelBlocks" unique_id=1099892535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+mesh = SubResource("ArrayMesh_50et8")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2067292897 node_paths=PackedStringArray("grid_builder", "ball_spawner", "diorama_camera", "level_goal")]
+script = ExtResource("7_hud")
+grid_builder = NodePath("../GridBuilder")
+ball_spawner = NodePath("../BallSpawner")
+diorama_camera = NodePath("../CameraPivot")
+level_goal = NodePath("../LevelGoal")

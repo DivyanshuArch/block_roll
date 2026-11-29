@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://ce7ivsgdpbr3q"]
+
+[ext_resource type="Script" uid="uid://c7dleimmhkg3k" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://vovb8ftheqhy" path="res://assets/UI/custom_buttons/button_build.png" id="2_build"]
+[ext_resource type="Texture2D" uid="uid://bma0y1ggtqyaq" path="res://assets/UI/custom_buttons/button_destroy.png" id="3_destroy"]
+[ext_resource type="Texture2D" uid="uid://bompgf0fnfh34" path="res://assets/UI/custom_buttons/button_play.png" id="4_play"]
+[ext_resource type="Texture2D" uid="uid://r0k34kcajn2x" path="res://assets/UI/custom_buttons/button_restart.png" id="5_restart"]
+[ext_resource type="Texture2D" uid="uid://dixa000ugp4vs" path="res://assets/UI/Garden cozy kit/Post/Assets/Bar/Big-bar.png" id="6_bar"]
+[ext_resource type="Texture2D" uid="uid://dn170d5kiahsa" path="res://assets/UI/Garden cozy kit/Post/Assets/Bar/Grass-button.png" id="9_grass_btn"]
+
+[node name="GameHUD" type="CanvasLayer" unique_id=1115716133]
+script = ExtResource("1_hud")
+
+[node name="RootUI" type="Control" parent="." unique_id=816240855]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="NinePatchRect" parent="RootUI" unique_id=1573045795]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 68.0
+grow_horizontal = 2
+texture = ExtResource("6_bar")
+patch_margin_left = 32
+patch_margin_top = 24
+patch_margin_right = 32
+patch_margin_bottom = 24
+
+[node name="TopHBox" type="HBoxContainer" parent="RootUI/TopBar" unique_id=1130621159]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = -16.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="BrandTitle" type="Label" parent="RootUI/TopBar/TopHBox" unique_id=618651811]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+text = "BLOCK ROLL"
+vertical_alignment = 1
+
+[node name="MenuButton" type="TextureButton" parent="RootUI/TopBar/TopHBox" unique_id=1238527904]
+custom_minimum_size = Vector2(80, 36)
+layout_mode = 2
+texture_normal = ExtResource("9_grass_btn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="RootUI/TopBar/TopHBox/MenuButton" unique_id=73807336]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResetCamButton" type="TextureButton" parent="RootUI/TopBar/TopHBox" unique_id=1962005685]
+custom_minimum_size = Vector2(96, 36)
+layout_mode = 2
+texture_normal = ExtResource("9_grass_btn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="RootUI/TopBar/TopHBox/ResetCamButton" unique_id=1237932932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "RESET CAM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="RootUI/TopBar/TopHBox" unique_id=675323920]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RotationBadge" type="Label" parent="RootUI/TopBar/TopHBox" unique_id=404579892]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "ROT: 0 [R]"
+vertical_alignment = 1
+
+[node name="HotbarDock" type="NinePatchRect" parent="RootUI" unique_id=421119078]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -188.0
+offset_right = 300.0
+offset_bottom = -132.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("6_bar")
+patch_margin_left = 32
+patch_margin_top = 20
+patch_margin_right = 32
+patch_margin_bottom = 20
+
+[node name="HotbarScroll" type="ScrollContainer" parent="RootUI/HotbarDock" unique_id=1639048206]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 4.0
+offset_right = -12.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 0
+
+[node name="HotbarHBox" type="HBoxContainer" parent="RootUI/HotbarDock/HotbarScroll" unique_id=1354455567]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="MainActionButtonsBar" type="HBoxContainer" parent="RootUI" unique_id=2039019819]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -124.0
+offset_right = 300.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BuildButton" type="TextureButton" parent="RootUI/MainActionButtonsBar" unique_id=1662959111]
+custom_minimum_size = Vector2(134, 114)
+layout_mode = 2
+texture_normal = ExtResource("2_build")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DestroyButton" type="TextureButton" parent="RootUI/MainActionButtonsBar" unique_id=1154511631]
+custom_minimum_size = Vector2(134, 114)
+layout_mode = 2
+texture_normal = ExtResource("3_destroy")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PlayButton" type="TextureButton" parent="RootUI/MainActionButtonsBar" unique_id=804358885]
+custom_minimum_size = Vector2(134, 114)
+layout_mode = 2
+texture_normal = ExtResource("4_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RestartButton" type="TextureButton" parent="RootUI/MainActionButtonsBar" unique_id=1281953573]
+custom_minimum_size = Vector2(134, 114)
+layout_mode = 2
+texture_normal = ExtResource("5_restart")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VictoryOverlay" type="NinePatchRect" parent="RootUI" unique_id=889073439]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -100.0
+offset_right = 175.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_bar")
+patch_margin_left = 32
+patch_margin_top = 24
+patch_margin_right = 32
+patch_margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="RootUI/VictoryOverlay" unique_id=1562391224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="VictoryTitle" type="Label" parent="RootUI/VictoryOverlay/VBox" unique_id=696383132]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="VictorySub" type="Label" parent="RootUI/VictoryOverlay/VBox" unique_id=715926872]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "The ball successfully reached the goal."
+horizontal_alignment = 1
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="RootUI/VictoryOverlay/VBox" unique_id=1374278783]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PlayAgainBtn" type="Button" parent="RootUI/VictoryOverlay/VBox/ButtonsHBox" unique_id=1657019746]
+custom_minimum_size = Vector2(110, 36)
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="NextLevelBtn" type="Button" parent="RootUI/VictoryOverlay/VBox/ButtonsHBox" unique_id=1915001568]
+custom_minimum_size = Vector2(110, 36)
+layout_mode = 2
+text = "NEXT LEVEL"

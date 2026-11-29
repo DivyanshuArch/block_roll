@@ -1,0 +1,84 @@
+{
+  "name": "Level 3: Zig-Zag Canyon",
+  "description": "Build corners and guide the ball through winding turns!",
+  "spawn_pos": [
+    2.0,
+    5.0,
+    -2.0
+  ],
+  "initial_push": [
+    -1.0,
+    0.0,
+    0.0
+  ],
+  "goal_pos": [
+    2.0,
+    0.0,
+    2.0
+  ],
+  "blocks": [
+    {
+      "x": 2,
+      "y": 4,
+      "z": -2,
+      "type": 0,
+      "rot": 0
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": -2,
+      "type": 3,
+      "rot": 1
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": -2,
+      "type": 0,
+      "rot": 0
+    },
+    {
+      "x": -1,
+      "y": 3,
+      "z": -2,
+      "type": 1,
+      "rot": 0
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": -1,
+      "type": 3,
+      "rot": 2
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "type": 0,
+      "rot": 0
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "type": 3,
+      "rot": 3
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "type": 0,
+      "rot": 0
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 1,
+      "type": 0,
+      "rot": 0
+    }
+  ]
+}

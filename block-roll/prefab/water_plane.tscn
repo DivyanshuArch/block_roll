@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bfp2gvj3jjucd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3531e"]
+transparency = 1
+albedo_color = Color(0.15294118, 0.5294118, 0.42745098, 0.58431375)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rl68b"]
+size = Vector2(500, 500)
+subdivide_width = 64
+subdivide_depth = 64
+
+[node name="water" type="Node3D" unique_id=997086272]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1556103124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = SubResource("StandardMaterial3D_3531e")
+mesh = SubResource("PlaneMesh_rl68b")
