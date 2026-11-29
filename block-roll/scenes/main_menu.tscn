@@ -1,10 +1,10 @@
-[gd_scene format=3 uid="uid://h78kha438nlp"]
+[gd_scene load_steps=4 format=3 uid="uid://h78kha438nlp"]
 
 [ext_resource type="PackedScene" uid="uid://cm0jeq2y5uhh2" path="res://prefab/env.tscn" id="1_env"]
 [ext_resource type="PackedScene" uid="uid://bfp2gvj3jjucd" path="res://prefab/water_plane.tscn" id="2_water"]
 [ext_resource type="Script" uid="uid://c8yrudui26ttp" path="res://scripts/main_menu.gd" id="3_menu"]
 
-[node name="MainMenuScene" type="Control" unique_id=1600318524]
+[node name="MainMenuScene" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,14 +13,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_menu")
 
-[node name="env" parent="." unique_id=2022623901 instance=ExtResource("1_env")]
+[node name="env" parent="." instance=ExtResource("1_env")]
 
-[node name="water" parent="." unique_id=188764319 instance=ExtResource("2_water")]
+[node name="water" parent="." instance=ExtResource("2_water")]
 
-[node name="CameraPivot" type="Node3D" parent="." unique_id=101240637]
+[node name="CameraPivot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 1.5, 0)
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=540992126]
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
 current = true
 fov = 35.0
