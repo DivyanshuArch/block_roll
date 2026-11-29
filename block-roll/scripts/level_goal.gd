@@ -19,9 +19,12 @@ func _ready() -> void:
 	collision_mask = 1 # Detect ball on layer 1
 	body_entered.connect(_on_body_entered)
 	_build_visuals()
+	# Auto-elevate if placed at integer block base level (y < 0.6)
+	if position.y < 0.6:
+		position.y = 1.0
 
 func _build_visuals() -> void:
-	# Base pedestal
+	# Base pedestal (rests on top of ground surface at y = 0.0)
 	_pad_mesh = MeshInstance3D.new()
 	_pad_mesh.name = "GoalPad"
 	var cyl := CylinderMesh.new()
@@ -29,6 +32,7 @@ func _build_visuals() -> void:
 	cyl.bottom_radius = goal_radius * 1.1
 	cyl.height = 0.12
 	_pad_mesh.mesh = cyl
+	_pad_mesh.position.y = 0.06
 	
 	var pad_mat := StandardMaterial3D.new()
 	pad_mat.albedo_color = Color(0.95, 0.78, 0.15) # Gold
@@ -40,14 +44,14 @@ func _build_visuals() -> void:
 	_pad_mesh.material_override = pad_mat
 	add_child(_pad_mesh)
 
-	# Target ring indicator
+	# Target ring indicator (hovers just above the pedestal)
 	_ring_mesh = MeshInstance3D.new()
 	_ring_mesh.name = "GoalRing"
 	var torus := TorusMesh.new()
 	torus.inner_radius = goal_radius * 0.75
 	torus.outer_radius = goal_radius * 0.95
 	_ring_mesh.mesh = torus
-	_ring_mesh.position.y = 0.08
+	_ring_mesh.position.y = 0.14
 	
 	var ring_mat := StandardMaterial3D.new()
 	ring_mat.albedo_color = Color(1.0, 0.9, 0.3)
@@ -57,14 +61,14 @@ func _build_visuals() -> void:
 	_ring_mesh.material_override = ring_mat
 	add_child(_ring_mesh)
 
-	# Collision shape for Area3D
+	# Collision shape for Area3D (covers rolling ball height above surface)
 	var col := CollisionShape3D.new()
 	col.name = "GoalCollision"
 	var shape := CylinderShape3D.new()
 	shape.radius = goal_radius
-	shape.height = 0.8
+	shape.height = 0.9
 	col.shape = shape
-	col.position.y = 0.4
+	col.position.y = 0.45
 	add_child(col)
 
 	# Celebration confetti particles
@@ -92,6 +96,14 @@ func _process(delta: float) -> void:
 	# Gentle rotating target ring
 	if _ring_mesh:
 		_ring_mesh.rotation.y += delta * 1.5
+
+func set_goal_position(pos: Vector3) -> void:
+	var final_pos := pos
+	# If Y coordinate was specified as grid block base (e.g. 0.0 or below water level 0.55),
+	# elevate to block top surface (Y = 1.0).
+	if final_pos.y < 0.6:
+		final_pos.y = 1.0
+	global_position = final_pos
 
 func reset_goal() -> void:
 	_is_triggered = false

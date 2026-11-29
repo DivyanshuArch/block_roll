@@ -151,7 +151,7 @@ static func generate_voxel_island_environment() -> Dictionary:
 		"description": "Full island landscape with stepped cliffs, cottages, windmill, and tree groves.",
 		"spawn_pos": [1.0, 6.2, -1.0],
 		"initial_push": [0.0, 0.0, 1.3],
-		"goal_pos": [1.0, 0.0, 5.0],
+		"goal_pos": [1.0, 1.0, 5.0],
 		"blocks": blocks
 	}
 
@@ -295,7 +295,7 @@ static func generate_tutorial_ramp() -> Dictionary:
 		"description": "Place slopes to guide the rolling ball into the golden goal.",
 		"spawn_pos": [1.0, 5.0, -2.0],
 		"initial_push": [0.0, 0.0, 1.2],
-		"goal_pos": [1.0, 0.0, 4.0],
+		"goal_pos": [1.0, 1.0, 4.0],
 		"blocks": blocks
 	}
 
@@ -318,7 +318,7 @@ static func generate_gap_jump() -> Dictionary:
 		"description": "Bridge the gap across the water so the ball does not splash.",
 		"spawn_pos": [0.0, 5.2, -2.0],
 		"initial_push": [0.0, 0.0, 2.2],
-		"goal_pos": [0.0, 0.0, 4.0],
+		"goal_pos": [0.0, 1.0, 4.0],
 		"blocks": blocks
 	}
 
@@ -340,6 +340,6 @@ static func generate_zigzag_descent() -> Dictionary:
 		"description": "Build corners and guide the ball through winding turns.",
 		"spawn_pos": [2.0, 5.0, -2.0],
 		"initial_push": [-1.0, 0.0, 0.0],
-		"goal_pos": [2.0, 0.0, 2.0],
+		"goal_pos": [2.0, 1.0, 2.0],
 		"blocks": blocks
 	}

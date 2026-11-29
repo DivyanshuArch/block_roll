@@ -357,7 +357,7 @@ func generate_level() -> void:
 
 	# 3. Descending Ramp / Slope Run
 	var summit_pos: Vector3 = Vector3(0.0, float(max_y) + 0.8, -float(half_d) * 0.5)
-	var goal_pos: Vector3 = Vector3(0.0, 0.0, float(half_d))
+	var goal_pos: Vector3 = Vector3(0.0, 1.0, float(half_d))
 
 	if auto_carve_ramp_path:
 		var run_x: int = 0
@@ -379,7 +379,7 @@ func generate_level() -> void:
 			placed_cells[Vector3i(run_x, 0, current_z)] = {"type": ModuleRegistry.BlockType.GRASS_BLOCK, "rot": 0}
 			current_z += 1
 		
-		goal_pos = Vector3(float(run_x), 0.0, float(current_z - 1))
+		goal_pos = Vector3(float(run_x), 1.0, float(current_z - 1))
 
 	# 4. Buildings
 	if generate_buildings:
@@ -478,7 +478,10 @@ func generate_level() -> void:
 		if not goal:
 			goal = get_node_or_null("../../LevelGoal")
 		if goal:
-			goal.position = goal_pos
+			if goal.has_method("set_goal_position"):
+				goal.set_goal_position(goal_pos)
+			else:
+				goal.position = goal_pos
 
 func scatter_trees_only() -> void:
 	_registry.initialize()

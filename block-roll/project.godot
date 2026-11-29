@@ -21,6 +21,12 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="res://assets/theme/game_theme.tres"
+theme/custom_font="uid://c0ap4t2gbp7bl"
+theme/custom_font_size=14
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

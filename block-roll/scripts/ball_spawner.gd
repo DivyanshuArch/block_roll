@@ -18,6 +18,7 @@ var _active_ball: BallController
 var _ball_material: StandardMaterial3D
 var _splash_material: StandardMaterial3D
 var _pad_mesh: MeshInstance3D
+var _ring_mesh: MeshInstance3D
 
 func _ready() -> void:
 	_setup_materials()
@@ -26,8 +27,17 @@ func _ready() -> void:
 		_pad_mesh = existing_pad
 	else:
 		_create_spawner_pad()
+	var existing_ring := get_node_or_null("MarkerRing")
+	if existing_ring is MeshInstance3D:
+		_ring_mesh = existing_ring
 	_ensure_ball_exists()
 
+func _process(delta: float) -> void:
+	if _ring_mesh:
+		_ring_mesh.rotation.y += delta * 1.5
+
+func get_ball_spawn_position() -> Vector3:
+	return spawn_offset + Vector3(0.0, 0.15 + ball_radius, 0.0)
 
 func _setup_materials() -> void:
 	_ball_material = StandardMaterial3D.new()
@@ -44,6 +54,7 @@ func _setup_materials() -> void:
 	_splash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 func _create_spawner_pad() -> void:
+	# Base pedestal (rests on top of ground surface at spawn_offset.y)
 	_pad_mesh = MeshInstance3D.new()
 	_pad_mesh.name = "SpawnPedestal"
 	var cyl := CylinderMesh.new()
@@ -51,19 +62,42 @@ func _create_spawner_pad() -> void:
 	cyl.bottom_radius = 0.5
 	cyl.height = 0.15
 	_pad_mesh.mesh = cyl
-	_pad_mesh.position = spawn_offset + Vector3(0.0, -0.35, 0.0)
+	_pad_mesh.position = spawn_offset + Vector3(0.0, 0.075, 0.0)
 	
 	var pad_mat := StandardMaterial3D.new()
 	pad_mat.albedo_color = Color(0.9, 0.82, 0.65)
+	pad_mat.roughness = 0.5
 	_pad_mesh.material_override = pad_mat
 	add_child(_pad_mesh)
 
+	# Glowing indicator ring on top of the pedestal
+	_ring_mesh = MeshInstance3D.new()
+	_ring_mesh.name = "MarkerRing"
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.38
+	torus.outer_radius = 0.46
+	_ring_mesh.mesh = torus
+	_ring_mesh.position = spawn_offset + Vector3(0.0, 0.155, 0.0)
+
+	var ring_mat := StandardMaterial3D.new()
+	ring_mat.albedo_color = Color(0.2, 0.85, 0.75)
+	ring_mat.emission_enabled = true
+	ring_mat.emission = Color(0.15, 0.8, 0.7)
+	ring_mat.emission_energy_multiplier = 0.8
+	_ring_mesh.material_override = ring_mat
+	add_child(_ring_mesh)
+
 func set_spawn_position(pos: Vector3) -> void:
-	spawn_offset = pos
+	var final_pos := pos
+	if final_pos.y < 0.6:
+		final_pos.y = 1.0
+	spawn_offset = final_pos
 	if _pad_mesh:
-		_pad_mesh.position = spawn_offset + Vector3(0.0, -0.35, 0.0)
+		_pad_mesh.position = spawn_offset + Vector3(0.0, 0.075, 0.0)
+	if _ring_mesh:
+		_ring_mesh.position = spawn_offset + Vector3(0.0, 0.155, 0.0)
 	if _active_ball:
-		_active_ball.spawn_position = spawn_offset
+		_active_ball.spawn_position = get_ball_spawn_position()
 		if not _active_ball.is_simulating:
 			_active_ball.reset_to_spawn()
 
@@ -71,6 +105,7 @@ func _ensure_ball_exists() -> void:
 	if not _active_ball or not is_instance_valid(_active_ball):
 		_active_ball = _instantiate_ball()
 		add_child(_active_ball)
+	_active_ball.spawn_position = get_ball_spawn_position()
 	_active_ball.reset_to_spawn()
 
 func start_simulation() -> void:
@@ -100,10 +135,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_simulation()
 
 func _instantiate_ball() -> BallController:
+	var b_pos := get_ball_spawn_position()
 	if ball_scene:
 		var inst: Node = ball_scene.instantiate()
 		if inst is BallController:
-			inst.spawn_position = spawn_offset
+			inst.spawn_position = b_pos
 			inst.initial_impulse = initial_push
 			inst.water_level = water_level
 			inst.ball_splashed.connect(_on_ball_splash)
@@ -111,7 +147,7 @@ func _instantiate_ball() -> BallController:
 	
 	var ball := BallController.new()
 	ball.name = "RollingBall"
-	ball.spawn_position = spawn_offset
+	ball.spawn_position = b_pos
 	ball.initial_impulse = initial_push
 	ball.water_level = water_level
 	ball.collision_layer = 1

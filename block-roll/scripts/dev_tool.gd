@@ -261,7 +261,7 @@ func _on_save_pressed() -> void:
 		raw_name = "custom_level"
 	
 	var spawn_pos: Vector3 = ball_spawner.spawn_offset if ball_spawner else Vector3(1, 5, -2)
-	var goal_pos: Vector3 = level_goal.global_position if level_goal else Vector3(1, 0, 4)
+	var goal_pos: Vector3 = level_goal.global_position if level_goal else Vector3(1, 1, 4)
 	
 	var data := {
 		"name": raw_name.capitalize(),
@@ -309,9 +309,13 @@ func _load_preset(data: Dictionary) -> void:
 		ball_spawner.set_spawn_position(Vector3(sp_arr[0], sp_arr[1], sp_arr[2]))
 		ball_spawner.stop_simulation()
 	
-	var gp_arr: Array = data.get("goal_pos", [1.0, 0.0, 4.0])
+	var gp_arr: Array = data.get("goal_pos", [1.0, 1.0, 4.0])
 	if level_goal and gp_arr.size() >= 3:
-		level_goal.global_position = Vector3(gp_arr[0], gp_arr[1], gp_arr[2])
+		var target_g := Vector3(gp_arr[0], gp_arr[1], gp_arr[2])
+		if level_goal.has_method("set_goal_position"):
+			level_goal.set_goal_position(target_g)
+		else:
+			level_goal.global_position = target_g
 		level_goal.reset_goal()
 	
 	var blocks: Array = data.get("blocks", [])
@@ -353,9 +357,12 @@ func _generate_flat_platform() -> void:
 		for z in range(-2, 3):
 			grid_builder.spawn_block(Vector3i(x, 0, z), ModuleRegistry.BlockType.GRASS_BLOCK, 0)
 	if ball_spawner:
-		ball_spawner.set_spawn_position(Vector3(0.0, 3.0, -2.0))
+		ball_spawner.set_spawn_position(Vector3(0.0, 1.0, -2.0))
 	if level_goal:
-		level_goal.global_position = Vector3(0.0, 0.0, 2.0)
+		if level_goal.has_method("set_goal_position"):
+			level_goal.set_goal_position(Vector3(0.0, 1.0, 2.0))
+		else:
+			level_goal.global_position = Vector3(0.0, 1.0, 2.0)
 	_status_label.text = "Generated 5x5 platform."
 
 func _on_set_spawn_toggle() -> void:

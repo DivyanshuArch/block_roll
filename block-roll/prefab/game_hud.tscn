@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bompgf0fnfh34" path="res://assets/UI/custom_buttons/button_play.png" id="4_play"]
 [ext_resource type="Texture2D" uid="uid://r0k34kcajn2x" path="res://assets/UI/custom_buttons/button_restart.png" id="5_restart"]
 [ext_resource type="Texture2D" uid="uid://dixa000ugp4vs" path="res://assets/UI/Garden cozy kit/Post/Assets/Bar/Big-bar.png" id="6_bar"]
+[ext_resource type="FontFile" uid="uid://bfjv1qwdbmsxa" path="res://assets/Carter_One,Gluten,Vampiro_One/Carter_One/CarterOne-Regular.ttf" id="8_x0lxs"]
 [ext_resource type="Texture2D" uid="uid://dn170d5kiahsa" path="res://assets/UI/Garden cozy kit/Post/Assets/Bar/Grass-button.png" id="9_grass_btn"]
 
 [node name="GameHUD" type="CanvasLayer" unique_id=1115716133]
@@ -192,6 +193,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="VictoryOverlay" type="NinePatchRect" parent="RootUI" unique_id=889073439]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -226,7 +228,8 @@ alignment = 1
 
 [node name="VictoryTitle" type="Label" parent="RootUI/VictoryOverlay/VBox" unique_id=696383132]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.88, 0.25, 1)
+theme_override_colors/font_color = Color(0.45490196, 0.33333334, 0.4509804, 1)
+theme_override_fonts/font = ExtResource("8_x0lxs")
 theme_override_font_sizes/font_size = 22
 text = "LEVEL COMPLETE"
 horizontal_alignment = 1

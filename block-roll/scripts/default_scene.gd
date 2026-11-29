@@ -40,9 +40,9 @@ func _apply_level(data: Dictionary) -> void:
 		ball_spawner.set_spawn_position(Vector3(sp[0], sp[1], sp[2]))
 		ball_spawner.stop_simulation()
 
-	var gp: Array = data.get("goal_pos", [1.0, 0.0, 4.0])
+	var gp: Array = data.get("goal_pos", [1.0, 1.0, 3.0])
 	if level_goal and gp.size() >= 3:
-		level_goal.global_position = Vector3(gp[0], gp[1], gp[2])
+		level_goal.set_goal_position(Vector3(gp[0], gp[1], gp[2]))
 		level_goal.reset_goal()
 
 	var blocks: Array = data.get("blocks", [])

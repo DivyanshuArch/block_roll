@@ -1913,7 +1913,7 @@ camera = NodePath("../CameraPivot/Camera3D")
 script = ExtResource("5_spawner")
 
 [node name="LevelGoal" type="Area3D" parent="." unique_id=1272632230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, 3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1, 3.5)
 script = ExtResource("7_goal")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1572788759 node_paths=PackedStringArray("grid_builder", "ball_spawner", "diorama_camera", "level_goal")]
